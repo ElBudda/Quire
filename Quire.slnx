@@ -1,3 +1,5 @@
 <Solution>
-  <Project Path="Quire.csproj" />
+  <Folder Name="/src/">
+    <Project Path="src/Quire/Quire.csproj" />
+  </Folder>
 </Solution>
