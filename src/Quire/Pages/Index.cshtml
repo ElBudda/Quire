@@ -8,3 +8,38 @@
     <h1 class="display-4">Welcome</h1>
     <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
 </div>
+
+<div class = "text-center">
+    <p>Instance ID: @Model.InstanceId</p>
+</div>
+
+<h1>Commission Calculator</h1>
+
+<!-- Calculator class -->
+<form method="get" class="calculator">
+
+    <label asp-for = "Containers"> </label>
+    <input asp-for="Containers">
+
+    <label asp-for = "TonsPerContainer"> </label>
+    <input asp-for="TonsPerContainer" type="number" step="0.01">
+
+    <label asp-for = "CommissionPerTon"> </label>
+    <input asp-for="CommissionPerTon" type="number" step="0.01">
+
+    <button type="submit">Calculate</button>
+
+</form>
+
+@if (ViewData.ModelState.IsValid)
+{
+    <p>Total tonnage: @Model.TotalTonnage</p>
+    <p>Estimated commission: €@Model.TotalCommission.ToString("F2")</p>
+}
+else
+{
+    <div asp-validation-summary="All" class="text-danger"></div>
+}
+
+
+<!-- <p>Estimated comission: €@Model.TotalCommission</p> -->
